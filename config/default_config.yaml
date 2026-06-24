@@ -1,0 +1,36 @@
+node:
+  name: "AIGrid-Node"
+  id: null  # auto-generated UUID if null
+  port: 9000
+  host: "0.0.0.0"
+  bind_address: "localhost"
+  
+network:
+  peer_discovery_interval: 30  # seconds
+  peer_timeout: 60  # seconds
+  max_peers: 50
+  bootstrap_peers: []  # list of known peers to connect to
+  
+compute:
+  max_concurrent_tasks: 4
+  gpu_enabled: true
+  gpu_device: 0
+  cpu_threads: 4
+  max_memory_gb: 8
+  
+models:
+  default_model: "mistral:latest"  # Ollama model name
+  local_models_dir: "./models"
+  cache_dir: "./model_cache"
+  enable_remote_models: true
+  
+tasks:
+  max_task_size_mb: 100
+  task_timeout_seconds: 3600
+  enable_data_processing: true
+  enable_llm_inference: true
+  
+logging:
+  level: "INFO"
+  file: "node.log"
+  console: true

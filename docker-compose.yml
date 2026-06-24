@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # First node - bootstrap node
+  node1:
+    build: .
+    container_name: aig-node-1
+    ports:
+      - "9000:9000"
+    environment:
+      - NODE_PORT=9000
+      - NODE_NAME=AIGrid-Node-1
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+    networks:
+      - aig-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  # Second node - connects to node1
+  node2:
+    build: .
+    container_name: aig-node-2
+    ports:
+      - "9001:9000"
+    environment:
+      - NODE_PORT=9000
+      - NODE_NAME=AIGrid-Node-2
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+    networks:
+      - aig-network
+    depends_on:
+      node1:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  # Third node - connects to node1
+  node3:
+    build: .
+    container_name: aig-node-3
+    ports:
+      - "9002:9000"
+    environment:
+      - NODE_PORT=9000
+      - NODE_NAME=AIGrid-Node-3
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+    networks:
+      - aig-network
+    depends_on:
+      node1:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+networks:
+  aig-network:
+    driver: bridge
