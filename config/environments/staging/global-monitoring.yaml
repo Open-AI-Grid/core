@@ -1,0 +1,9 @@
+service: global-monitoring
+environment: staging
+metrics:
+  prometheus_enabled: true
+  scrape_interval_seconds: 15
+logs:
+  structured: true
+alerts:
+  enabled: true

@@ -1,0 +1,9 @@
+service: backend
+environment: prod
+replicas: 3
+features:
+  p2p_discovery: true
+  model_routing: true
+observability:
+  metrics_enabled: true
+  tracing_enabled: true

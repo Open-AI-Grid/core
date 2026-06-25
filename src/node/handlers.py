@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from aiohttp import web
 from typing import Callable, Dict, Any
+from src import __version__
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +44,7 @@ class NodeHandlers:
             node_info = {
                 "node_id": self.node.node_id,
                 "name": self.node.name,
-                "version": "0.1.0",
+                "version": __version__,
                 "status": "online",
                 "host": self.node.host,
                 "port": self.node.port,

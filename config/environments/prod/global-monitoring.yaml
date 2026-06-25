@@ -1,0 +1,9 @@
+service: global-monitoring
+environment: prod
+metrics:
+  prometheus_enabled: true
+  scrape_interval_seconds: 10
+logs:
+  structured: true
+alerts:
+  enabled: true

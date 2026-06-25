@@ -8,9 +8,12 @@ from setuptools import setup, find_packages
 with open("requirements.txt") as f:
     requirements = f.read().splitlines()
 
+with open("VERSION", encoding="utf-8") as f:
+    project_version = f.read().strip()
+
 setup(
     name="open-ai-grid-node",
-    version="0.1.0",
+    version=project_version,
     description="A fully peer-to-peer distributed AI computing platform",
     author="Open AI Grid Contributors",
     packages=find_packages(),

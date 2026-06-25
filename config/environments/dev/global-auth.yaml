@@ -1,0 +1,9 @@
+service: global-auth
+environment: dev
+provider: local
+jwt:
+  issuer: open-ai-grid-dev
+  audience: open-ai-grid
+  token_ttl_minutes: 60
+rbac:
+  enabled: true

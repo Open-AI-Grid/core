@@ -1,0 +1,9 @@
+service: global-auth
+environment: staging
+provider: oidc
+jwt:
+  issuer: open-ai-grid-staging
+  audience: open-ai-grid
+  token_ttl_minutes: 30
+rbac:
+  enabled: true

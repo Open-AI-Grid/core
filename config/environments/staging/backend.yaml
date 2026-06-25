@@ -1,0 +1,9 @@
+service: backend
+environment: staging
+replicas: 2
+features:
+  p2p_discovery: true
+  model_routing: true
+observability:
+  metrics_enabled: true
+  tracing_enabled: true

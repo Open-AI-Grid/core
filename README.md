@@ -164,6 +164,45 @@ models:
   use_ollama: true
 ```
 
+### Environment Profiles
+
+The repository includes environment-specific configs for future service split:
+
+- `config/environments/dev/`
+- `config/environments/staging/`
+- `config/environments/prod/`
+
+Each environment has baseline files for:
+
+- `backend.yaml`
+- `global-auth.yaml`
+- `global-monitoring.yaml`
+
+This allows incremental adoption of dedicated backend, global authentication, and global monitoring services while keeping one shared core repo.
+
+## Versioning
+
+Versioning follows Semantic Versioning and uses a single source of truth:
+
+- `VERSION` file (used by package, API, and CLI)
+- `CHANGELOG.md` for release notes
+- `scripts/bump_version.py` for controlled version bumps
+
+Examples:
+
+```bash
+python scripts/bump_version.py patch
+git add VERSION CHANGELOG.md
+git commit -m "chore(release): bump version"
+git tag v$(cat VERSION)
+git push && git push --tags
+```
+
+Automation:
+
+- `.github/workflows/ci.yml` validates version format on push/PR.
+- `.github/workflows/release.yml` validates that release tags match `VERSION` and `CHANGELOG.md`.
+
 ## API Reference
 
 ### Endpoints

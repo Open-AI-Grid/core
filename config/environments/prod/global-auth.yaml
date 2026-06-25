@@ -1,0 +1,9 @@
+service: global-auth
+environment: prod
+provider: oidc
+jwt:
+  issuer: open-ai-grid
+  audience: open-ai-grid
+  token_ttl_minutes: 15
+rbac:
+  enabled: true

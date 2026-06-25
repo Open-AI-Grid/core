@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.node import AIGridNode
 from src.tasks import LLMInferenceTask, DataProcessingTask
+from src import __version__
 
 console = Console()
 logging.basicConfig(
@@ -234,7 +235,7 @@ def status(host, port, task_id):
 def version():
     """Show version information"""
     console.print("[bold cyan]Open AI Grid Node[/bold cyan]")
-    console.print("Version: 0.1.0")
+    console.print(f"Version: {__version__}")
     console.print("A fully peer-to-peer distributed AI computing platform")
 
 
